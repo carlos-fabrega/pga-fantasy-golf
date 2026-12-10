@@ -89,7 +89,7 @@ agent/               # analyst agent; db.py builds the read-only SQLite DB, tool
                      # guardrails.py the numeric-claim checker + lineup validator
 evals/               # generate.py builds questions.jsonl, grade.py the graders, run_evals.py the runner;
                      # results/ holds one report per run
-models/              # trained pickles: model_base.pkl, model_links.pkl (gitignored)
+models/              # trained pickles: model_base.pkl, model_links.pkl, model_nocut.pkl (gitignored)
 data/
   raw/
     historical/      # 14-22 practice data.csv (the 2014–2022 training source)
@@ -165,7 +165,8 @@ Data flows through a fixed pipeline, one module per stage under `src/`:
    and saves the current world ranking (`owgr.fetch_latest`).
 
 6. **`predict.py`** — scores a weekly field with the saved model, writing
-   `projections.csv` (or `projections_links.csv`) into the tournament folder.
+   `projections.csv` (base) or `projections_{variant}.csv` (e.g. `projections_nocut.csv`)
+   into the tournament folder.
 
 7. **`buzz.py`** + **`optimizer.py`** — `buzz.py` fetches/parses Buzz Fantasy Golf salaries (cookie-
    authenticated API, or a manual CSV) and normalizes player names (strips accents/punctuation,
